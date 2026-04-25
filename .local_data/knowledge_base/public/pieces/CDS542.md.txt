@@ -1,0 +1,21 @@
+--- Segment 1 ---
+CDS542 – Data Visualization
+"Assignment 2
+
+Create a Netflix Analysis Dashboard
+
+Use the Netflix Dataset (download from Kaggle) to create a customized dashboard in Tableau. Display the appropriate charts and data for the following:
+
+Key Performance Indicator (KPI): titles, countries, average duration, cast and directors
+A map showing the TV shows and movies produced in each country. For TV shows and movies that have multiple countries, use the first country in the list
+A graph showing the number and proportion of TV shows and movies
+A graph showing the top 10 genres
+A graph showing TV shows with more than 10 seasons, such that when we hover over any of the TV shows, the corresponding genre in the top 10 genres graph will be highlighted (if the TV show's genre is among the top 10)
+A graph showing the yearly trend of the total number of TV shows and movies, which also displays how much each category contributed to the total number
+A graph showing the top 10 directors
+A graph showing the top 10 cast members
+Use a black background and red/white color of words and graphs to match the look of the Netflix website. Design the layout of your dashboard to arrange the graphs neatly and make each chart easy to read. Remember the design principles and seek to reduce clutter in your visuals. The components of your dashboard should be consistent with each other. Write a few paragraphs summarizing the key insights drawn from your visualization. Publish your dashboard on Tableau Public and paste the URL of your work into the same file. Your final submission should be a PDF file. "
+
+--- Segment 2 ---
+Your final submission should be a PDF file. "
+

@@ -1,0 +1,12 @@
+--- Segment 1 ---
+\#CDS547 Introduction to Large Language Models
+Class Attendance and Participation (10%)
+Attendance: Attends over 90% of all classes. Punctuality: Is punctual over 90% of the time. Classroom interaction: Understands course content well, thinks actively, answers questions actively, and communicates with teachers frequently. Assignments (20%)
+LLM architectures: Demonstrates advanced understanding of LLM architectures. LLM applications: Demonstrates advanced understanding of LLM applications. Reading Report (30%)
+Content Understanding: Demonstrates a thorough and insightful understanding of the material. Analysis and Critical Thinking: Provides deep analysis and critical thinking with well-supported arguments. Personal Reflection: Reflects deeply on the material, making strong connections to personal experiences or contemporary issues. Writing Quality: Writing is clear, coherent, well-organized, with no grammatical errors. Group Project (40%)
+Content and Understanding: Demonstrates comprehensive understanding of the topic with thorough and accurate content.
+
+--- Segment 2 ---
+Writing Quality: Writing is clear, coherent, well-organized, with no grammatical errors. Group Project (40%)
+Content and Understanding: Demonstrates comprehensive understanding of the topic with thorough and accurate content. Research and Analysis: Conducts extensive research, uses a variety of credible sources, and provides insightful analysis. Organization and Structure: Well-organized and logically structured, with clear and coherent presentation of ideas.
+

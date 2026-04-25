@@ -1,0 +1,46 @@
+--- Segment 1 ---
+\#CDS527 Big Data Analytics
+
+1. Attendance and In-class Participation (10%)
+Attendance: Attends over 85% of all classes. Punctuality: Is punctual over 85% of the time. Classroom interaction: Understands course content well, thinks actively, answers questions actively, and communicates with teachers frequently. Classroom group discussion: Demonstrates critical awareness of the concepts and components of fundamental platforms supporting big data applications. 2. Individual Assignments (30%)
+Explain concepts and components of fundamental big data platforms: Correctly explains the components of PySpark. Evaluate efficiency and effectiveness of big data analytics management systems in business: More than 80% of evaluations are correct. Apply and implement big data analytics tools and techniques using PySpark: Correctly uses PySpark tools to solve practice problems. 3.
+
+--- Segment 2 ---
+Apply and implement big data analytics tools and techniques using PySpark: Correctly uses PySpark tools to solve practice problems. 3. Group Project (40%)
+Problem definition: Clearly states the problem, lists related constraints, and formulates alternative solutions. Creative solution design: Solution design is strongly related to the problem, clearly explains approaches and techniques, and is highly creative. System implementation: Correctly implements the big data analytics management system and decision support system; system efficiency and effectiveness are excellent. 4. Group Presentation (20%)
+Time allocation and pace: Allocates time appropriately, manages time effectively, progresses smoothly, uses appropriate pace, and starts punctually. Content organization: Information is always relevant, points are clear and well-developed, material flows extremely well and is well-organized, with no unexplained ambiguities. Body language and voice: Shows poise and composure, makes good eye contact, has balanced posture, demonstrates enthusiasm and confidence, and uses voice tone effectively. Audience attention: Effectively motivates and captivates the audience’s attention.
+
+--- Segment 3 ---
+Body language and voice: Shows poise and composure, makes good eye contact, has balanced posture, demonstrates enthusiasm and confidence, and uses voice tone effectively. Audience attention: Effectively motivates and captivates the audience’s attention. Dress: Dressed professionally as expected by the instructor. Speech clarity: Voice is consistently comprehensible; grammar and pronunciation are accurate. \#CDS547 Introduction to Large Language Models
+Class Attendance and Participation (10%)
+Attendance: Attends over 90% of all classes. Punctuality: Is punctual over 90% of the time. Classroom interaction: Understands course content well, thinks actively, answers questions actively, and communicates with teachers frequently. Assignments (20%)
+LLM architectures: Demonstrates advanced understanding of LLM architectures. LLM applications: Demonstrates advanced understanding of LLM applications. Reading Report (30%)
+Content Understanding: Demonstrates a thorough and insightful understanding of the material.
+
+--- Segment 4 ---
+LLM applications: Demonstrates advanced understanding of LLM applications. Reading Report (30%)
+Content Understanding: Demonstrates a thorough and insightful understanding of the material. Analysis and Critical Thinking: Provides deep analysis and critical thinking with well-supported arguments. Personal Reflection: Reflects deeply on the material, making strong connections to personal experiences or contemporary issues. Writing Quality: Writing is clear, coherent, well-organized, with no grammatical errors. Group Project (40%)
+Content and Understanding: Demonstrates comprehensive understanding of the topic with thorough and accurate content. Research and Analysis: Conducts extensive research, uses a variety of credible sources, and provides insightful analysis. Organization and Structure: Well-organized and logically structured, with clear and coherent presentation of ideas. \#1. Core Compliance: Course rules are subordinate to university policy
+All assessment requirements for CDS527 must comply with the university’s unified academic integrity regulations, including:
+Regulations Governing Undergraduate/Research Postgraduate/Taught Postgraduate Studies
+Regulations Governing University Examinations and Course Work
+Regulations Governing Discipline of Students
+Academic Quality Assurance (AQA) Manual (Chapters 3–4)
+Plagiarism, improper GAI use, and other misconduct in CDS527 are judged and sanctioned under the same university‑wide academic integrity policy.
+
+--- Segment 5 ---
+\#1. Core Compliance: Course rules are subordinate to university policy
+All assessment requirements for CDS527 must comply with the university’s unified academic integrity regulations, including:
+Regulations Governing Undergraduate/Research Postgraduate/Taught Postgraduate Studies
+Regulations Governing University Examinations and Course Work
+Regulations Governing Discipline of Students
+Academic Quality Assurance (AQA) Manual (Chapters 3–4)
+Plagiarism, improper GAI use, and other misconduct in CDS527 are judged and sanctioned under the same university‑wide academic integrity policy. 2. Operational Authority: Instructors set course‑specific GAI rules within university guidelines
+The university sets a default principle: GAI is allowed in open‑book/closed‑book assessments unless instructors specify otherwise. For CDS527, instructors may restrict or ban GAI for certain assignments/exams, with department/programme endorsement, based on assessment nature and learning objectives. Instructors must clearly communicate CDS527’s GAI and assessment rules at the start of the term. 3. Mandatory Standardized Requirements (applied to all courses including CDS527)
+All students taking CDS527 must follow these university‑mandated rules:
+GAI Declaration: Disclose tools used, prompts, and how outputs were integrated into submitted work. Citation: Reference GAI outputs using approved styles (APA, Harvard, MLA, etc. ) as required.
+
+--- Segment 6 ---
+Citation: Reference GAI outputs using approved styles (APA, Harvard, MLA, etc. ) as required. Ethical norms: Uphold transparency, data privacy, fairness, and equitable access to designated GAI tools. 4. Governance Alignment: Academic units uphold consistency
+Departments/programmes regularly review CDS527’s assessment rules to align with the university’s GAI best practices. The university retains oversight to ensure fairness and consistency across all courses, including CDS527. In short: The university provides the binding academic integrity foundation; CDS527 implements tailored rules within that framework while following mandatory university procedures for GAI disclosure, citation, and ethics.
+

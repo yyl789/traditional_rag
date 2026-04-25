@@ -1,0 +1,1315 @@
+:root {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", "Noto Sans", "Liberation Sans", Arial, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+
+  /* ===== App Theme Tokens (Light / Glass) ===== */
+  --bs-body-bg: transparent;
+
+  --app-bg-0: #fafafb;
+  --app-bg-1: #f3f4f7;
+
+  --text-0: #0f172a;
+  --text-1: rgba(15, 23, 42, 0.72);
+
+  --glass-bg: rgba(255, 255, 255, 0.62);
+  --glass-bg-strong: rgba(255, 255, 255, 0.78);
+  --glass-border: rgba(255, 255, 255, 0.65);
+  --glass-border-weak: rgba(15, 23, 42, 0.10);
+  --glass-blur: 12px;
+
+  --shadow-1: 0 10px 30px rgba(15, 23, 42, 0.10);
+  --shadow-2: 0 18px 45px rgba(15, 23, 42, 0.12);
+
+  /* Background texture controls (Fabric / Stitch-like) */
+  --bg-texture-opacity: 0.08;
+  --bg-texture-contrast: 1.06;
+  --bg-texture-saturate: 1.06;
+
+  --chat-bubble-user: #B71C1C;
+  --chat-bubble-ai: #ffffff;
+  --primary-color: #B71C1C;
+  --primary-hover-color: #D32F2F;
+  --primary-light-color: #FFEBEE;
+
+  /* Backward compat: used by HeroText */
+  --lingnan-red: var(--primary-color);
+}
+
+/* 覆盖 Bootstrap 默认 Primary 颜色变量 */
+.text-primary {
+  color: var(--primary-color) !important;
+}
+
+.bg-primary {
+  background-color: var(--primary-color) !important;
+}
+
+.btn-primary {
+  background-color: var(--primary-color) !important;
+  border-color: var(--primary-color) !important;
+}
+
+.btn-primary:hover, .btn-primary:focus, .btn-primary:active {
+  background-color: var(--primary-hover-color) !important;
+  border-color: var(--primary-hover-color) !important;
+}
+
+.btn-outline-primary {
+  color: var(--primary-color) !important;
+  border-color: var(--primary-color) !important;
+}
+
+.btn-outline-primary:hover {
+  background-color: var(--primary-color) !important;
+  color: white !important;
+}
+
+
+body {
+  margin: 0;
+  background:
+    radial-gradient(900px 420px at 18% 12%, rgba(183, 28, 28, 0.22) 0%, rgba(183, 28, 28, 0) 62%),
+    radial-gradient(980px 560px at 78% 78%, rgba(183, 28, 28, 0.09) 0%, rgba(183, 28, 28, 0) 62%),
+    radial-gradient(820px 520px at 86% 24%, rgba(15, 23, 42, 0.04) 0%, rgba(15, 23, 42, 0) 55%),
+    linear-gradient(180deg, var(--app-bg-0) 0%, var(--app-bg-1) 100%);
+  color: var(--text-0);
+}
+
+/* Ensure the app content renders above background texture layers */
+#root {
+  position: relative;
+  z-index: 1;
+}
+
+/* Fabric-like background texture (Stitch vibe, medium strength) */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+
+  /* A subtle weave (crosshatch) + a soft fiber noise layer */
+  background-image:
+    url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='240'%20height='240'%20viewBox='0%200%20240%20240'%3E%3Cfilter%20id='n'%3E%3CfeTurbulence%20type='fractalNoise'%20baseFrequency='0.85'%20numOctaves='2'%20stitchTiles='stitch'/%3E%3CfeColorMatrix%20type='matrix'%20values='1%200%200%200%200%200%201%200%200%200%200%200%201%200%200%200%200%200%200.35%200'/%3E%3C/filter%3E%3Crect%20width='240'%20height='240'%20filter='url(%23n)'%20opacity='0.55'/%3E%3C/svg%3E"),
+    repeating-linear-gradient(
+      45deg,
+      rgba(15, 23, 42, 0.06) 0px,
+      rgba(15, 23, 42, 0.06) 1px,
+      rgba(255, 255, 255, 0) 1px,
+      rgba(255, 255, 255, 0) 7px
+    ),
+    repeating-linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.08) 0px,
+      rgba(255, 255, 255, 0.08) 1px,
+      rgba(255, 255, 255, 0) 1px,
+      rgba(255, 255, 255, 0) 8px
+    );
+
+  background-size: 340px 340px, 260px 260px, 280px 280px;
+  background-position: 0 0, 0 0, 8px 4px;
+
+  opacity: var(--bg-texture-opacity);
+  mix-blend-mode: soft-light;
+  filter: contrast(var(--bg-texture-contrast)) saturate(var(--bg-texture-saturate));
+}
+
+/* Extra fine grain for sharper "fabric" feel (kept subtle) */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+
+  background-image:
+    url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='160'%20height='160'%20viewBox='0%200%20160%20160'%3E%3Cfilter%20id='g'%3E%3CfeTurbulence%20type='turbulence'%20baseFrequency='1.6'%20numOctaves='1'%20stitchTiles='stitch'/%3E%3CfeColorMatrix%20type='matrix'%20values='1%200%200%200%200%200%201%200%200%200%200%200%201%200%200%200%200%200%200.22%200'/%3E%3C/filter%3E%3Crect%20width='160'%20height='160'%20filter='url(%23g)'%20opacity='0.35'/%3E%3C/svg%3E");
+  background-size: 220px 220px;
+
+  opacity: 0.035;
+  mix-blend-mode: overlay;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body::before,
+  body::after {
+    filter: none;
+  }
+}
+
+/* ===== Reusable Glass Surfaces ===== */
+.glass-surface {
+  background: var(--glass-bg) !important;
+  border: 1px solid var(--glass-border) !important;
+  box-shadow: var(--shadow-1) !important;
+  backdrop-filter: blur(var(--glass-blur)) !important;
+  -webkit-backdrop-filter: blur(var(--glass-blur)) !important;
+}
+
+.glass-surface-strong {
+  background: var(--glass-bg-strong) !important;
+  border: 1px solid var(--glass-border) !important;
+  box-shadow: var(--shadow-2) !important;
+  backdrop-filter: blur(calc(var(--glass-blur) + 2px)) !important;
+  -webkit-backdrop-filter: blur(calc(var(--glass-blur) + 2px)) !important;
+}
+
+.glass-inset-highlight {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.55),
+    var(--shadow-1);
+}
+
+/* Sidebar glass: slightly stronger so it reads like the glass buttons */
+.glass-sidebar {
+  position: relative;
+  border-radius: 0;
+  overflow: hidden;
+  backdrop-filter: blur(calc(var(--glass-blur) + 6px)) !important;
+  -webkit-backdrop-filter: blur(calc(var(--glass-blur) + 6px)) !important;
+  box-shadow: 0 18px 48px rgba(15, 23, 42, 0.14) !important;
+  border: 1px solid rgba(255, 255, 255, 0.72) !important;
+}
+
+.glass-sidebar::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.55) 0%, rgba(255, 255, 255, 0.20) 35%, rgba(255, 255, 255, 0.06) 100%);
+  pointer-events: none;
+}
+
+.glass-sidebar > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* ===== FilePage Search Input (Uiverse-like) ===== */
+
+/* Make the input + clear button look like ONE control.
+   Apply outline/background to the InputGroup container to avoid overlap artifacts with outline-offset. */
+.file-search.input-group {
+  align-items: center;
+  border-radius: 10px;
+  outline: 2px solid var(--primary-color);
+  outline-offset: 3px;
+  background-color: #e2e2e2;
+  padding: 2px;
+  transition: 0.25s;
+}
+
+/* Bootstrap InputGroup defaults to overlapping adjacent controls with negative margins.
+   Disable that within this scoped component so the outline remains clean. */
+.file-search.input-group > :not(:first-child) {
+  margin-left: 0 !important;
+}
+
+.file-search.input-group:focus-within {
+  outline-offset: 5px;
+  background-color: #fff;
+}
+
+.file-search .file-search-input.form-control {
+  border: 0;
+  background: transparent;
+  height: 32px;
+  padding: 6px 12px;
+  box-shadow: none;
+}
+
+.file-search .file-search-input.form-control:focus {
+  box-shadow: none;
+}
+
+.file-search .file-search-input.form-control::placeholder {
+  color: rgba(15, 23, 42, 0.55);
+}
+
+/* Keep the clear (×) button aligned and prevent "bleed-through" with the input outline */
+.file-search .btn-glass {
+  height: 32px;
+  width: 32px;
+  padding: 0;
+  border-radius: 8px;
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.file-search .btn-glass:hover {
+  background: rgba(183, 28, 28, 0.10) !important;
+}
+
+.file-search .btn-glass:active {
+  background: rgba(183, 28, 28, 0.16) !important;
+}
+
+/* ===== Auth Modal (Login / Register) ===== */
+.auth-dialog {
+  max-width: 380px;
+}
+
+.auth-card {
+  background: linear-gradient(
+    0deg,
+    #ffffff 0%,
+    color-mix(in srgb, var(--primary-light-color) 45%, #ffffff) 100%
+  ) !important;
+  border-radius: 40px !important;
+  border: 5px solid #ffffff !important;
+  box-shadow: var(--shadow-2) !important;
+}
+
+.auth-body {
+  padding-top: 8px !important;
+}
+
+.auth-heading {
+  text-align: center;
+  font-weight: 900;
+  font-size: 30px;
+  color: var(--primary-color);
+  letter-spacing: 0.2px;
+  margin-bottom: 12px;
+}
+
+/* Bottom switch link */
+.auth-card .auth-switch {
+  margin-top: 14px;
+  text-align: center;
+  font-size: 12px;
+  color: rgba(15, 23, 42, 0.60);
+}
+
+.auth-card .auth-link.btn {
+  padding: 0 !important;
+  margin: 0;
+  font-size: 12px;
+  font-weight: 900;
+  color: var(--primary-color) !important;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.auth-card .auth-link.btn:hover {
+  color: var(--primary-hover-color) !important;
+}
+
+/* Form typography */
+.auth-card .auth-label {
+  font-weight: 700;
+  color: var(--text-1);
+}
+
+/* Role / Major choice groups (replace dropdowns) */
+.auth-card .auth-choice-group {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.auth-card .auth-choice-group.auth-choice-group--stack {
+  grid-template-columns: 1fr;
+}
+
+.auth-card .auth-choice {
+  width: 100%;
+  border: 2px solid rgba(15, 23, 42, 0.10);
+  border-radius: 18px;
+  padding: 10px 12px;
+  background-color: #ffffff;
+  box-shadow: var(--shadow-1);
+  color: var(--text-0);
+  font-weight: 900;
+  font-size: 13px;
+  line-height: 1.1;
+  text-align: center;
+  cursor: pointer;
+  user-select: none;
+  transition: transform 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.auth-card .auth-choice:hover {
+  transform: translateY(-1px);
+  border-color: color-mix(in srgb, var(--primary-color) 35%, rgba(15, 23, 42, 0.10));
+}
+
+.auth-card .auth-choice:active {
+  transform: translateY(0px);
+}
+
+.auth-card .auth-choice:focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--primary-color) 35%, #ffffff);
+  outline-offset: 2px;
+}
+
+.auth-card .auth-choice.is-selected {
+  border-color: var(--primary-color);
+  background-color: color-mix(in srgb, var(--primary-light-color) 55%, #ffffff);
+}
+
+.auth-card .auth-choice.auth-choice--stack {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  text-align: left;
+  padding: 12px 14px;
+}
+
+.auth-card .auth-choice-title {
+  font-weight: 900;
+  font-size: 13px;
+  color: var(--text-0);
+}
+
+.auth-card .auth-choice-sub {
+  font-weight: 900;
+  font-size: 12px;
+  color: rgba(15, 23, 42, 0.55);
+}
+
+/* Inputs: scoped + use !important because Bootstrap is imported after index.css */
+.auth-card .auth-input.form-control,
+.auth-card .auth-input.form-select {
+  width: 100%;
+  background-color: #ffffff !important;
+  border: none !important;
+  border-radius: 20px !important;
+  padding: 12px 16px !important;
+  box-shadow: var(--shadow-1) !important;
+  border-inline: 2px solid transparent !important;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+/* Keep the native/Bootstrap select caret visible and avoid text overlapping it */
+.auth-card .auth-input.form-select {
+  cursor: pointer;
+  padding-right: 44px !important;
+}
+
+.auth-card .auth-input.form-control::placeholder {
+  color: rgba(15, 23, 42, 0.45);
+}
+
+.auth-card .auth-input.form-control:focus,
+.auth-card .auth-input.form-select:focus {
+  outline: none !important;
+  box-shadow: var(--shadow-1) !important;
+  border-inline: 2px solid var(--primary-color) !important;
+}
+
+.auth-card .auth-error {
+  border-radius: 16px;
+}
+
+/* Submit button */
+.auth-card .auth-submit {
+  width: 100%;
+  font-weight: 800;
+  border: none !important;
+  border-radius: 20px !important;
+  padding-block: 14px;
+  background: linear-gradient(45deg, var(--primary-color) 0%, var(--primary-hover-color) 100%) !important;
+  box-shadow: var(--shadow-1) !important;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.auth-card .auth-submit:hover {
+  transform: scale(1.03);
+  box-shadow: var(--shadow-2) !important;
+}
+
+.auth-card .auth-submit:active {
+  transform: scale(0.97);
+  box-shadow: var(--shadow-1) !important;
+}
+
+/* 覆盖 Bootstrap 的默认滚动条 */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #cbd5e0;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #a0aec0;
+}
+
+/* 聊天页面特定样式 */
+.chat-container {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+/* 动态悬浮动画 */
+@keyframes float {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+  100% { transform: translateY(0px); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Hero Section Styles */
+.hero-section {
+  transition: all 0.6s cubic-bezier(0.25, 0.8, 0.25, 1);
+  opacity: 1;
+  transform: translateY(-50%);
+  pointer-events: none; /* 让鼠标事件穿透，如果需要点击里面的东西再单独设置 pointer-events: auto */
+}
+
+.hero-section.hidden {
+  opacity: 0;
+  transform: translateY(-100px); /* 向上淡出 */
+}
+
+/* Input Area Wrapper Transition */
+.input-area-wrapper {
+  background: transparent;
+  padding-top: 2rem;
+  padding-bottom: 2rem;
+  transition: all 0.8s cubic-bezier(0.34, 1.56, 0.64, 1); /* 弹性动画 */
+  position: absolute;
+  left: 0;
+  right: 0;
+  z-index: 100;
+}
+
+/* In chat mode, only the area behind the input (centered) gets the backdrop */
+.input-area-wrapper.chat-mode {
+  position: absolute;
+}
+
+.input-area-wrapper.chat-mode::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  top: 2rem;
+  bottom: 2rem;
+  width: clamp(720px, 85vw, 980px);
+  border-radius: 1.5rem;
+  background: linear-gradient(180deg, rgba(250,250,251,0) 0%, rgba(243,244,247,0.96) 22%, rgba(243,244,247,1) 100%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.input-area-wrapper.chat-mode > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* 初始状态：居中 */
+.input-area-wrapper.initial {
+  bottom: 40%;
+  transform: translateY(40%);
+  background: transparent; /* 初始状态不需要渐变背景 */
+  padding-top: 0;
+  padding-bottom: 0;
+}
+
+
+/* 聊天状态：底部 */
+.input-area-wrapper.chat-mode {
+  bottom: 44px; /* 留出底部免责声明高度 */
+  transform: translateY(0);
+}
+
+/* 初始态对话框宽高比例与宽度约束 */
+.input-area-wrapper.initial .modern-input-group {
+  width: clamp(360px, 60vw, 700px);
+  aspect-ratio: 5 / 1.25;
+  margin: 0 auto;
+}
+
+/* 聊天态对话框更宽，平滑过渡 */
+.input-area-wrapper.chat-mode .modern-input-group {
+  width: clamp(720px, 85vw, 980px);
+  margin: 0 auto;
+}
+
+.message-bubble {
+  padding: 0.75rem 1rem;
+  border-radius: 1rem;
+  position: relative;
+  line-height: 1.55;
+  font-size: 0.9rem;
+  animation: fadeIn 0.4s ease-out; /* 消息出现动画 */
+}
+
+.message-bubble.user {
+  background: linear-gradient(135deg, rgba(183, 28, 28, 0.86) 0%, rgba(211, 47, 47, 0.74) 100%);
+  color: white;
+  border-bottom-right-radius: 0.25rem;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  box-shadow: 0 10px 26px rgba(183, 28, 28, 0.16);
+}
+
+.message-bubble.assistant {
+  background: var(--glass-bg);
+  color: var(--text-0);
+  border-bottom-left-radius: 0.25rem;
+  box-shadow: var(--shadow-1);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(var(--glass-blur));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+}
+
+.typing-dots {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 24px;
+  width: 100%;
+}
+
+.typing-dot {
+  height: 7px;
+  width: 7px;
+  margin-right: 8px;
+  border-radius: 50%;
+  background-color: var(--primary-light-color);
+  animation: dotPulse 1.2s infinite ease-in-out;
+}
+
+.typing-dot:last-child {
+  margin-right: 0;
+}
+
+.typing-dot:nth-child(1) {
+  animation-delay: -0.24s;
+}
+
+.typing-dot:nth-child(2) {
+  animation-delay: -0.12s;
+}
+
+.typing-dot:nth-child(3) {
+  animation-delay: 0s;
+}
+
+@keyframes dotPulse {
+  0% {
+    transform: translateY(0) scale(0.9);
+    background-color: var(--primary-light-color);
+    box-shadow: 0 0 0 0 rgba(183, 28, 28, 0.25);
+  }
+  50% {
+    transform: translateY(-2px) scale(1.2);
+    background-color: var(--primary-color);
+    box-shadow: 0 0 0 8px rgba(183, 28, 28, 0);
+  }
+  100% {
+    transform: translateY(0) scale(0.9);
+    background-color: var(--primary-light-color);
+    box-shadow: 0 0 0 0 rgba(183, 28, 28, 0.25);
+  }
+}
+
+.modern-input-group {
+  background: var(--glass-bg-strong);
+  backdrop-filter: blur(calc(var(--glass-blur) + 2px));
+  -webkit-backdrop-filter: blur(calc(var(--glass-blur) + 2px));
+  border-radius: 1.5rem;
+  box-shadow: var(--shadow-2);
+  border: 1px solid var(--glass-border);
+  padding: 0.5rem;
+  padding-bottom: 3rem;
+  transition: background 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease, transform 0.25s ease;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Chat mode: idle input is more translucent; on focus it becomes whiter */
+.input-area-wrapper.chat-mode .modern-input-group {
+  background: rgba(255, 255, 255, 0.44);
+  border-color: rgba(255, 255, 255, 0.66);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.62),
+    0 18px 54px rgba(15, 23, 42, 0.12);
+}
+
+.modern-input-group:focus-within {
+  box-shadow: 0 18px 50px rgba(15, 23, 42, 0.14);
+  border-color: rgba(183, 28, 28, 0.40);
+  transform: translateY(-2px); /* 聚焦时轻微上浮 */
+}
+
+.input-area-wrapper.chat-mode .modern-input-group:focus-within {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.86) 0%,
+    rgba(255, 255, 255, 0.78) 55%,
+    rgba(255, 255, 255, 0.74) 100%
+  );
+  border-color: rgba(183, 28, 28, 0.40);
+  box-shadow: 0 20px 60px rgba(15, 23, 42, 0.16);
+}
+
+.modern-textarea {
+  border: none !important;
+  box-shadow: none !important;
+  resize: none;
+  background: transparent;
+  padding: 0.75rem 1rem;
+  color: var(--text-0);
+}
+
+.modern-textarea::placeholder {
+  color: rgba(15, 23, 42, 0.48);
+}
+
+.modern-textarea:focus {
+  background: transparent;
+}
+
+.modern-input-actions {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 8px;
+}
+
+.avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 12px; /* 方圆形 */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  font-size: 0.9rem;
+  flex-shrink: 0;
+  transition: transform 0.3s ease;
+}
+
+.avatar:hover {
+  transform: scale(1.1) rotate(5deg); /* 头像悬浮动效 */
+}
+
+.avatar.user {
+  background: linear-gradient(135deg, #B71C1C 0%, #D32F2F 100%); /* 红色渐变 */
+  color: white;
+  box-shadow: 0 4px 10px rgba(183, 28, 28, 0.3);
+}
+
+.avatar.ai {
+  background: linear-gradient(135deg, #424242 0%, #616161 100%); /* 深灰色/银色渐变，搭配红色更显高级 */
+  color: white;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+/* 按钮通用动效 */
+.btn-dynamic {
+  transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.btn-dynamic:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 15px rgba(0,0,0,0.1);
+}
+
+.btn-dynamic:active {
+  transform: translateY(1px);
+}
+
+/* 侧边栏列表项动效 */
+.list-group-item {
+  transition: all 0.2s ease;
+  border-radius: 8px !important;
+  margin-bottom: 4px;
+}
+
+.list-group-item:hover {
+  background-color: rgba(255, 255, 255, 0.35);
+  transform: translateX(4px);
+}
+
+/* Glass buttons (for small icon / toggle buttons) */
+.btn-glass {
+  background: var(--glass-bg-strong) !important;
+  border: 1px solid var(--glass-border) !important;
+  box-shadow: var(--shadow-1) !important;
+  backdrop-filter: blur(var(--glass-blur)) !important;
+  -webkit-backdrop-filter: blur(var(--glass-blur)) !important;
+}
+
+.btn-glass:hover {
+  background: rgba(255, 255, 255, 0.85) !important;
+}
+
+/* ===== Profile Page (Sticker / Light Cartoon, scoped) ===== */
+.profile-page .profile-card {
+  border-radius: 28px !important;
+  overflow: hidden;
+}
+
+.profile-page .profile-card-header {
+  background: transparent !important;
+}
+
+.profile-page .profile-title {
+  font-weight: 900;
+  letter-spacing: 0.2px;
+  color: var(--primary-color);
+}
+
+.profile-page .profile-card-body {
+  padding-top: 18px !important;
+}
+
+.profile-page .profile-header {
+  display: grid;
+  grid-template-columns: 180px 1fr;
+  gap: 18px;
+  align-items: center;
+  margin-bottom: 18px;
+}
+
+.profile-page .profile-avatar-area {
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+}
+
+/* Avatar stack (inspired by provided stack/card/image) */
+.profile-page .profile-avatar-stack {
+  width: 160px;
+  transition: transform 0.25s ease;
+}
+
+.profile-page .profile-avatar-stack:hover {
+  transform: rotate(5deg);
+}
+
+.profile-page .profile-avatar-stack:hover .profile-avatar-card::before {
+  transform: translateY(-2%) rotate(-4deg);
+}
+
+.profile-page .profile-avatar-stack:hover .profile-avatar-card::after {
+  transform: translateY(2%) rotate(4deg);
+}
+
+.profile-page .profile-avatar-card {
+  aspect-ratio: 3 / 2;
+  border: 2px solid rgba(15, 23, 42, 0.14);
+  background-color: #ffffff;
+  position: relative;
+  transition: transform 0.15s ease;
+  padding: 10% 10% 16% 10%;
+  border-radius: 20px;
+}
+
+.profile-page .profile-avatar-card::before,
+.profile-page .profile-avatar-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 2px solid rgba(15, 23, 42, 0.14);
+  background-color: #ffffff;
+  transform-origin: center center;
+  z-index: -1;
+  transition: transform 0.15s ease;
+  border-radius: 20px;
+}
+
+.profile-page .profile-avatar-card::before {
+  transform: translateY(-2%) rotate(-6deg);
+}
+
+.profile-page .profile-avatar-card::after {
+  transform: translateY(2%) rotate(6deg);
+}
+
+.profile-page .profile-avatar-image {
+  width: 100%;
+  border: 2px solid rgba(15, 23, 42, 0.14);
+  background-color: color-mix(in srgb, var(--primary-light-color) 22%, #eeeeee);
+  aspect-ratio: 1 / 1;
+  position: relative;
+  border-radius: 18px;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+}
+
+.profile-page .profile-avatar-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.profile-page .profile-avatar-fallback {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  font-weight: 900;
+  font-size: 44px;
+  color: var(--primary-color);
+  background: linear-gradient(
+    0deg,
+    #ffffff 0%,
+    color-mix(in srgb, var(--primary-light-color) 40%, #ffffff) 100%
+  );
+}
+
+.profile-page .profile-avatar-actions .btn {
+  border-radius: 14px;
+  font-weight: 800;
+}
+
+.profile-page .profile-summary {
+  min-width: 0;
+}
+
+.profile-page .profile-name {
+  font-size: 26px;
+  font-weight: 900;
+  color: var(--text-0);
+  line-height: 1.1;
+}
+
+.profile-page .profile-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.profile-page .profile-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 8px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(15, 23, 42, 0.10);
+  background: rgba(255, 255, 255, 0.75);
+  box-shadow: var(--shadow-1);
+  font-weight: 800;
+  font-size: 12px;
+  color: rgba(15, 23, 42, 0.72);
+}
+
+.profile-page .profile-chip--accent {
+  border-color: rgba(183, 28, 28, 0.25);
+  background: color-mix(in srgb, var(--primary-light-color) 45%, #ffffff);
+  color: var(--primary-color);
+}
+
+.profile-page .profile-sections {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+  align-items: start;
+}
+
+.profile-page .profile-section-card {
+  position: relative;
+  border-radius: 22px;
+  background: rgba(255, 255, 255, 0.70);
+  border: 1px solid rgba(15, 23, 42, 0.10);
+  box-shadow: var(--shadow-1);
+  padding: 16px 16px 14px 16px;
+}
+
+.profile-page .profile-section-title {
+  font-weight: 900;
+  color: var(--primary-color);
+  letter-spacing: 0.2px;
+  margin-bottom: 10px;
+}
+
+.profile-page .profile-section-card .form-control,
+.profile-page .profile-section-card .form-select {
+  border-radius: 16px;
+  border: 1px solid rgba(15, 23, 42, 0.12);
+  background-color: #ffffff;
+}
+
+.profile-page .profile-section-card .form-control:focus,
+.profile-page .profile-section-card .form-select:focus {
+  border-color: rgba(183, 28, 28, 0.35);
+  box-shadow: 0 0 0 0.2rem rgba(183, 28, 28, 0.12);
+}
+
+/* Section buttons: compact, right-aligned */
+.profile-page .profile-section-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 6px;
+}
+
+/* Button system (scoped) */
+.profile-page .profile-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border-radius: 16px !important;
+  font-weight: 900 !important;
+  letter-spacing: 0.2px;
+  padding: 10px 14px;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease, border-color 0.18s ease;
+}
+
+.profile-page .profile-btn:active {
+  transform: translateY(0px);
+}
+
+.profile-page .profile-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-1);
+}
+
+/* Primary: red themed, slightly richer than default bootstrap */
+.profile-page .profile-btn.btn-primary {
+  border: none !important;
+  background: linear-gradient(45deg, var(--primary-color) 0%, var(--primary-hover-color) 100%) !important;
+}
+
+.profile-page .profile-btn.btn-primary:hover {
+  box-shadow: var(--shadow-2);
+}
+
+/* Avatar button: lighter outline */
+.profile-page .profile-btn--avatar.btn {
+  border-width: 2px;
+}
+
+/* Bottom actions: compact and side-by-side */
+.profile-page .profile-actions {
+  grid-column: 1 / -1;
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding-top: 4px;
+}
+
+.profile-page .profile-actions .profile-btn {
+  padding: 10px 12px;
+}
+
+.profile-page .profile-btn--danger.btn-outline-danger {
+  border-color: rgba(183, 28, 28, 0.55) !important;
+  color: var(--primary-color) !important;
+  background: rgba(255, 255, 255, 0.70);
+}
+
+.profile-page .profile-btn--danger.btn-outline-danger:hover {
+  background: color-mix(in srgb, var(--primary-light-color) 55%, #ffffff) !important;
+  border-color: var(--primary-color) !important;
+}
+
+.profile-page .profile-btn--secondary.btn-outline-secondary {
+  border-color: rgba(15, 23, 42, 0.25) !important;
+  color: rgba(15, 23, 42, 0.75) !important;
+  background: rgba(255, 255, 255, 0.70);
+}
+
+.profile-page .profile-btn--secondary.btn-outline-secondary:hover {
+  border-color: rgba(15, 23, 42, 0.35) !important;
+  background: rgba(255, 255, 255, 0.85);
+}
+
+@media (max-width: 767.98px) {
+  .profile-page .profile-header {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    text-align: center;
+  }
+
+  .profile-page .profile-meta {
+    justify-content: center;
+  }
+
+  .profile-page .profile-section-actions {
+    justify-content: center;
+  }
+
+  .profile-page .profile-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .profile-page .profile-actions .profile-btn {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .profile-page .profile-avatar-stack,
+  .profile-page .profile-avatar-card,
+  .profile-page .profile-avatar-card::before,
+  .profile-page .profile-avatar-card::after {
+    transition: none;
+  }
+
+  .profile-page .profile-avatar-stack:hover {
+    transform: none;
+  }
+}
+
+/* Subtle glass blocks used inside assistant bubbles */
+.glass-subtle {
+  background: rgba(255, 255, 255, 0.50);
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  border-radius: 0.75rem;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+/* 底部免责声明固定 */
+.footer-disclaimer {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(180deg, rgba(250,250,251,0) 0%, rgba(243,244,247,1) 60%);
+}
+.navbar-brand-dynamic {
+  transition: transform 0.2s ease, filter 0.2s ease;
+}
+
+.navbar-brand-dynamic:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.1);
+}
+
+.nav-link-dynamic {
+  position: relative;
+  transition: color 0.2s ease, transform 0.2s ease;
+  padding-left: 0.5rem !important;
+  padding-right: 0.5rem !important;
+}
+
+.nav-link-dynamic:hover {
+  transform: translateY(-1px);
+}
+
+.nav-link-dynamic::after {
+  content: "";
+  position: absolute;
+  left: 10%;
+  right: 10%;
+  bottom: -8px;
+  height: 2px;
+  background: var(--primary-color);
+  opacity: 0;
+  transform: scaleX(0);
+  transition: transform 0.25s ease, opacity 0.25s ease;
+}
+
+.nav-link-dynamic:hover::after,
+.nav-link-dynamic.active::after {
+  opacity: 1;
+  transform: scaleX(1);
+}
+
+/* 导航栏背景渐变 - 白色到红色透明度 */
+.navbar-gradient {
+  background:
+    linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.96) 0%,
+      rgba(255, 255, 255, 0.94) 48%,
+      rgba(255, 255, 255, 0.76) 68%,
+      rgba(183, 28, 28, 0.18) 86%,
+      rgba(183, 28, 28, 0.30) 100%
+    ) !important;
+  backdrop-filter: blur(var(--glass-blur));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  border-bottom: 1px solid var(--glass-border);
+}
+
+/* Navbar: keep the inset highlight, but dial back the outer shadow */
+.navbar-gradient.glass-inset-highlight {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55);
+}
+
+/* 自定义下拉菜单 Toggle 按钮 */
+.custom-dropdown-toggle {
+  background-color: var(--primary-color) !important;
+  border: none !important;
+  color: white !important;
+  border-radius: 20px !important;
+  padding: 0.5rem 1.5rem !important;
+  padding-right: 2.5rem !important; /* 给箭头留空间 */
+  font-weight: 500;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+  position: relative;
+  box-shadow: 0 4px 6px rgba(183, 28, 28, 0.2);
+  display: flex;
+  align-items: center;
+}
+
+.custom-dropdown-toggle:hover, .custom-dropdown-toggle:focus {
+  background-color: var(--primary-hover-color) !important;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 12px rgba(183, 28, 28, 0.3);
+}
+
+/* 移除默认箭头 */
+.custom-dropdown-toggle::after {
+  display: none !important;
+}
+
+/* 自定义箭头 */
+.custom-dropdown-toggle::before {
+  content: '';
+  position: absolute;
+  right: 1.2rem;
+  top: 48%;
+  width: 8px;
+  height: 8px;
+  border-right: 2px solid white;
+  border-bottom: 2px solid white;
+  transform: translateY(-60%) rotate(45deg);
+  transition: transform 0.3s ease;
+}
+
+.custom-dropdown-toggle[aria-expanded="true"]::before {
+  transform: translateY(-30%) rotate(225deg);
+}
+
+/* 自定义下拉菜单容器 */
+.custom-dropdown-menu {
+  border: none !important;
+  border-radius: 12px !important;
+  box-shadow: 0 10px 25px rgba(183, 28, 28, 0.15) !important;
+  padding: 8px !important;
+  margin-top: 12px !important;
+  animation: dropdownFadeIn 0.2s ease forwards;
+  min-width: 160px;
+  background: var(--glass-bg) !important;
+  border: 1px solid var(--glass-border) !important;
+  backdrop-filter: blur(var(--glass-blur));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+}
+
+@keyframes dropdownFadeIn {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* 自定义下拉菜单项 */
+.custom-dropdown-item {
+  border-radius: 8px !important;
+  padding: 10px 16px !important;
+  color: #333 !important;
+  transition: all 0.2s ease;
+  margin-bottom: 2px;
+  font-weight: 500;
+}
+
+.custom-dropdown-item:hover, .custom-dropdown-item:focus {
+  background-color: var(--primary-light-color) !important;
+  color: var(--primary-color) !important;
+  transform: translateX(4px);
+}
+
+.custom-dropdown-item.active {
+  background-color: var(--primary-light-color) !important;
+  color: var(--primary-color) !important;
+  font-weight: 600;
+}
+
+/* 导航链接悬浮主题色 */
+.nav-link-dynamic:hover {
+  color: var(--primary-color) !important;
+  transform: translateY(-1px);
+}
+
+.nav-link-dynamic.active {
+  color: var(--primary-color) !important;
+  font-weight: 600;
+}
+
+.nav-link-dynamic::after {
+  background: var(--primary-color);
+}
+
+.route-view {
+  height: 100%;
+}
+
+.page-enter {
+  animation: pageFadeSlide 350ms ease both;
+}
+
+@keyframes pageFadeSlide {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Markdown 样式优化 */
+.markdown-body p {
+  margin-bottom: 0.75rem;
+}
+
+.markdown-body p:last-child {
+  margin-bottom: 0;
+}
+
+.markdown-body pre {
+  background: rgba(255, 255, 255, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-radius: 0.5rem;
+  padding: 1rem;
+  margin: 0.75rem 0;
+  overflow-x: auto;
+}
+
+.markdown-body code {
+  background-color: rgba(175, 184, 193, 0.2);
+  padding: 0.2em 0.4em;
+  border-radius: 6px;
+  font-family: ui-monospace, SFMono-Regular, SF Mono, Menlo, Consolas, Liberation Mono, monospace;
+  font-size: 85%;
+}
+
+.markdown-body pre code {
+  background-color: transparent;
+  padding: 0;
+}
+
+/* File list search: subtle transition so filtering doesn't feel too jumpy */
+.table-filtering tbody {
+  opacity: 0.72;
+}
+
+table tbody {
+  transition: opacity 160ms ease;
+}

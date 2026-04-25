@@ -1,0 +1,234 @@
+--- Segment 1 ---
+\# CDS547 Project Proposal Requirements
+
+
+
+\## Overview
+
+The project proposal is an essential submission for the course CDS547 - Introduction to Large Language Models. It is used to plan the research objectives, methodology, expected outcomes, and timeline of the group project. The proposal must include the following core components:
+
+
+
+\## 1. Project Title
+
+\- A specific project title must be provided, clearly reflecting the topic of the project. \## 2. Group Members
+
+\- A table listing all group members' information, including:
+
+&nbsp; - Student ID
+
+&nbsp; - Last Name
+
+&nbsp; - First Name
+
+&nbsp; - Role and Responsibilities
+
+\- Example roles: Team Leader, Researcher, Developer, Evaluator, etc. \- The information must be accurate and complete, with each member's specific contributions clearly indicated. \## 3. Objectives
+
+\- Clearly state the core objectives of the project, for example:
+
+&nbsp; - Fine-tuning a pre-trained large language model (e. g.
+
+--- Segment 2 ---
+Objectives
+
+\- Clearly state the core objectives of the project, for example:
+
+&nbsp; - Fine-tuning a pre-trained large language model (e. g. , GPT, BERT) for a specific NLP task. &nbsp; - Analyzing ethical issues in large language models (e. g. , bias, fairness). &nbsp; - Comparing the performance of different models on a particular task. \- Objectives should be specific, measurable, and closely related to the course theme. \## 4. Expected Results
+
+\- Describe the specific outcomes expected upon project completion, for example:
+
+&nbsp; - A fine-tuned model and its performance metrics on a test set (accuracy, F1 score, etc.
+
+--- Segment 3 ---
+\## 4. Expected Results
+
+\- Describe the specific outcomes expected upon project completion, for example:
+
+&nbsp; - A fine-tuned model and its performance metrics on a test set (accuracy, F1 score, etc. ). &nbsp; - A detailed analysis report on the ethical challenges of the model. &nbsp; - Comparative experimental results and conclusions across multiple models. \- Expected results should align with the project objectives and reflect the value and contribution of the project. \## 5. Tentative Timeline
+
+\- Present the timeline of project phases using a Gantt chart or table. Common phases include:
+
+&nbsp; - Literature review
+
+&nbsp; - Data preparation and preprocessing
+
+&nbsp; - Model implementation and experimentation
+
+&nbsp; - Result analysis and discussion
+
+&nbsp; - Report writing and final submission
+
+\- The start and end dates for each phase must be clearly defined to ensure manageable progress. \## 6.
+
+--- Segment 4 ---
+Common phases include:
+
+&nbsp; - Literature review
+
+&nbsp; - Data preparation and preprocessing
+
+&nbsp; - Model implementation and experimentation
+
+&nbsp; - Result analysis and discussion
+
+&nbsp; - Report writing and final submission
+
+\- The start and end dates for each phase must be clearly defined to ensure manageable progress. \## 6. References
+
+\- List academic literature, technical reports, or resource links relevant to the project. \- References should be formatted properly (e. g. , APA, IEEE), for example:
+
+&nbsp; - Author. (Year). "Title of Paper. " Conference/Journal Name. \- Example references (for illustration only; replace with actual references used):
+
+&nbsp; - Vaswani et al.
+
+--- Segment 5 ---
+" Conference/Journal Name. \- Example references (for illustration only; replace with actual references used):
+
+&nbsp; - Vaswani et al. (2017). "Attention Is All You Need. " NeurIPS. &nbsp; - Devlin et al. (2019). "BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding. " ACL. &nbsp; - OpenAI.
+
+--- Segment 6 ---
+" ACL. &nbsp; - OpenAI. (2020). "Language Models are Few-Shot Learners. " NeurIPS. ---
+
+
+
+\## Important Notes
+
+\- All sections must be filled with actual content; placeholders (e. g. , `\[Insert. . .
+
+--- Segment 7 ---
+. . ]`) are not acceptable. \- The example data in the group members table must be replaced with real member information. \- The timeline is recommended to be planned in weekly increments, aligned with the course deadlines. \- References should be directly related to the project, demonstrating familiarity with the field background. ## CDS547 Introduction to Large Language Models Course Rubric
+
+The assessment rubric for this course consists of the following four components, presented in a non-table format. ---
+
+### 1. Class Attendance and Participation (10%)
+
+- **Attendance (4%)**
+  - **Excellent**: Student attends over 90% of all classes
+  - **Good**: Student attends at least 70% of all classes
+  - **Pass**: Student attends at least 50% of all classes
+  - **Failure**: Student attends less than 50% of all classes
+
+- **Punctuality (2%)**
+  - **Excellent**: Student is punctual over 90% of the time
+  - **Good**: Student is punctual at least 70% of the time
+  - **Pass**: Student is punctual at least 50% of the time
+  - **Failure**: Student is punctual less than 50% of the time
+
+- **Classroom Interaction (4%)**
+  - **Excellent**: Student understands course content well, thinks actively, answers questions proactively, and communicates frequently with the instructor
+  - **Good**: Student understands course content fairly well, occasionally answers questions and communicates with the instructor
+  - **Pass**: Student barely understands course content, rarely answers questions or communicates with the instructor
+  - **Failure**: Student does not understand course content, does not answer questions, and does not communicate with the instructor
+
+---
+
+### 2. Assignments (20%)
+
+- **Demonstrate the knowledge of LLM architectures (10%)**
+  - **Excellent**: Student demonstrates advanced understanding of LLM architectures
+  - **Good**: Student shows good understanding of LLM architectures
+  - **Pass**: Student demonstrates basic understanding of LLM architectures
+  - **Failure**: Student shows insufficient understanding of LLM architectures
+
+- **Demonstrate the knowledge of LLM applications (10%)**
+  - **Excellent**: Student demonstrates advanced understanding of LLM applications
+  - **Good**: Student shows good understanding of LLM applications
+  - **Pass**: Student demonstrates basic understanding of LLM applications
+  - **Failure**: Student shows insufficient understanding of LLM applications
+
+---
+
+### 3.
+
+--- Segment 8 ---
+Class Attendance and Participation (10%)
+
+- **Attendance (4%)**
+  - **Excellent**: Student attends over 90% of all classes
+  - **Good**: Student attends at least 70% of all classes
+  - **Pass**: Student attends at least 50% of all classes
+  - **Failure**: Student attends less than 50% of all classes
+
+- **Punctuality (2%)**
+  - **Excellent**: Student is punctual over 90% of the time
+  - **Good**: Student is punctual at least 70% of the time
+  - **Pass**: Student is punctual at least 50% of the time
+  - **Failure**: Student is punctual less than 50% of the time
+
+- **Classroom Interaction (4%)**
+  - **Excellent**: Student understands course content well, thinks actively, answers questions proactively, and communicates frequently with the instructor
+  - **Good**: Student understands course content fairly well, occasionally answers questions and communicates with the instructor
+  - **Pass**: Student barely understands course content, rarely answers questions or communicates with the instructor
+  - **Failure**: Student does not understand course content, does not answer questions, and does not communicate with the instructor
+
+---
+
+### 2. Assignments (20%)
+
+- **Demonstrate the knowledge of LLM architectures (10%)**
+  - **Excellent**: Student demonstrates advanced understanding of LLM architectures
+  - **Good**: Student shows good understanding of LLM architectures
+  - **Pass**: Student demonstrates basic understanding of LLM architectures
+  - **Failure**: Student shows insufficient understanding of LLM architectures
+
+- **Demonstrate the knowledge of LLM applications (10%)**
+  - **Excellent**: Student demonstrates advanced understanding of LLM applications
+  - **Good**: Student shows good understanding of LLM applications
+  - **Pass**: Student demonstrates basic understanding of LLM applications
+  - **Failure**: Student shows insufficient understanding of LLM applications
+
+---
+
+### 3. Reading Report (30%)
+
+- **Content Understanding (9%)**
+  - **Excellent**: Demonstrates a thorough and insightful understanding of the material
+  - **Good**: Shows a good understanding of the material with minor inaccuracies
+  - **Pass**: Displays a basic understanding of the material with some inaccuracies
+  - **Failure**: Shows limited understanding of the material with significant inaccuracies
+
+- **Analysis and Critical Thinking (9%)**
+  - **Excellent**: Provides deep analysis and critical thinking, with well-supported arguments
+  - **Good**: Offers good analysis and critical thinking, with mostly supported arguments
+  - **Pass**: Provides some analysis and critical thinking, but arguments are not well-supported
+  - **Failure**: Lacks analysis and critical thinking, with unsupported or weak arguments
+
+- **Personal Reflection (6%)**
+  - **Excellent**: Reflects deeply on the material, making strong connections to personal experiences or contemporary issues
+  - **Good**: Reflects well on the material, making good connections to personal experiences or contemporary issues
+  - **Pass**: Provides some reflection on the material, with basic connections to personal experiences or contemporary issues
+  - **Failure**: Lacks reflection on the material, with few or no connections to personal experiences or contemporary issues
+
+- **Writing Quality (6%)**
+  - **Excellent**: Writing is clear, coherent, and well-organized, with no grammatical errors
+  - **Good**: Writing is mostly clear and coherent, with minor grammatical errors
+  - **Pass**: Writing is somewhat clear but lacks coherence, with several grammatical errors
+  - **Failure**: Writing is unclear and disorganized, with numerous grammatical errors
+
+---
+
+### 4. Group Project (40%)
+
+- **Content and Understanding (10%)**
+  - **Excellent**: Demonstrates comprehensive understanding of the topic, with thorough and accurate content
+  - **Good**: Shows good understanding of the topic, with mostly accurate and relevant content
+  - **Pass**: Displays basic understanding of the topic, with some inaccuracies or irrelevant content
+  - **Failure**: Lacks understanding of the topic, with significant inaccuracies or irrelevant content
+
+- **Research and Analysis (20%)**
+  - **Excellent**: Conducts extensive research, uses a variety of credible sources, and provides insightful analysis
+  - **Good**: Conducts adequate research, uses credible sources, and provides good analysis
+  - **Pass**: Conducts limited research, uses few sources, and provides basic analysis
+  - **Failure**: Conducts minimal research, uses unreliable sources, and provides poor analysis
+
+- **Organization and Structure (10%)**
+  - **Excellent**: Well-organized and logically structured, with clear and coherent presentation of ideas
+  - **Good**: Generally well-organized, with mostly clear and coherent presentation of ideas
+  - **Pass**: Somewhat organized, but with occasional lapses in clarity and coherence
+  - **Failure**: Poorly organized, with unclear and incoherent presentation of ideas
+
+---
+
+- The **Reading Report** requires in-depth understanding and critical analysis of materials, which essentially involves reviewing and evaluating literature. - The **Research and Analysis** component of the **Group Project** explicitly requires conducting extensive research, using a variety of credible sources, and providing insightful analysis, which encompasses literature review elements.
+
